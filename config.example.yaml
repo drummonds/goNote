@@ -1,0 +1,38 @@
+# Evernote Developer Token
+# Get your token from: https://dev.evernote.com/doc/articles/dev_tokens.php
+# Can also be set via EVERNOTE_DEVELOPER_TOKEN environment variable
+developer_token: "YOUR_DEVELOPER_TOKEN_HERE"
+
+# Use sandbox mode for testing (default: false)
+sandbox_mode: false
+
+# Rate limiting to avoid hitting API limits
+# Evernote allows ~100 requests per hour for most operations
+# Conservative default: 1 request per second
+max_requests_per_second: 1.0
+burst_size: 2
+
+# Output configuration
+output_directory: "./downloads"
+export_formats:
+  - enex  # Evernote XML format (original)
+  - txt   # Plain text
+  - yaml  # Metadata as YAML
+include_resources: true  # Download attachments/files
+
+# Concurrency (keep at 1 to be safe with rate limits)
+concurrent_downloads: 1
+
+# State management for resume capability
+state_file: "state.json"
+enable_resume: true
+
+# Optional filters
+# Leave commented out to download all notebooks
+# notebook_filter:
+#   - "Work Notes"
+#   - "Personal"
+
+# Optional date range filter
+# date_from: 2024-01-01T00:00:00Z
+# date_to: 2024-12-31T23:59:59Z
